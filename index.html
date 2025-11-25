@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="all">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button id="divi" onclick="addToDisplay('/')">/</button>
+            <button onclick="addToDisplay('7')">7</button>
+            <button onclick="addToDisplay('8')">8</button>
+            <button onclick="addToDisplay('9')">9</button>
+            <button id="mul" onclick="addToDisplay('*')">*</button>
+            <button onclick="addToDisplay('4')">4</button>
+            <button onclick="addToDisplay('5')">5</button>
+            <button onclick="addToDisplay('6')">6</button>
+            <button id="sub" onclick="addToDisplay('-')">-</button>
+            <button onclick="addToDisplay('1')">1</button>
+            <button onclick="addToDisplay('2')">2</button>
+            <button onclick="addToDisplay('3')">3</button>
+            <button id="add" onclick="addToDisplay('+')">+</button>
+            <button onclick="addToDisplay('.')">.</button>
+            <button onclick="addToDisplay('0')">0</button>
+            <button id="mod" onclick="addToDisplay('%')">%</button>
+            <button id="del" onclick="deleteLast()">Del</button>
+            <button id="clear" onclick="clearDisplay()">c</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+    <script>
+        const display = document.getElementById("display");
+        let justCalculated = false;
+
+        function addToDisplay(input) {
+            if (justCalculated) {
+                display.value = "";
+                justCalculated = false;
+            }
+            display.value += input;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            const expression=display.value;
+            if (/[\+\-\*\/%]{2,}/.test(expression)) {
+                display.value = "Error";
+                justCalculated = true;
+                return;
+            }
+
+            try {
+                display.value = eval(display.value);
+                justCalculated = true;
+            } catch {
+                display.value = "Error";
+                justCalculated = true;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
